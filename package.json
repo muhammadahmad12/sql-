@@ -1,0 +1,21 @@
+{
+  "name": "sqlsysncing",
+  "private": true,
+  "workspaces": [
+    "relay",
+    "agent",
+    "web"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "relay": "npm run start -w relay",
+    "relay:dev": "npm run dev -w relay",
+    "agent": "npm run start -w agent",
+    "agent:dev": "npm run dev -w agent",
+    "web": "npm run dev -w web",
+    "dev": "concurrently -n relay,agent,web -c blue,magenta,green \"npm run dev -w relay\" \"npm run dev -w agent\" \"npm run dev -w web\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

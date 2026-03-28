@@ -1,0 +1,16 @@
+{
+  "name": "sqlsysncing-customer-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Run on the server/PC that can reach your SQL Server. Fill .env then: npm install && npm start",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mssql": "^11.0.1",
+    "ws": "^8.18.0"
+  }
+}

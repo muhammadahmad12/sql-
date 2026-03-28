@@ -1,0 +1,20 @@
+# Render Blueprint — FREE web service (sleeps when idle; first request can be slow ~1 min)
+# https://render.com/docs/blueprint-spec
+#
+# Deploy: connect this repo to Render → New Blueprint Instance → select this file.
+# After deploy, copy your URL and set Netlify/Firebase VITE_RELAY_WS_URL to wss://YOUR-SERVICE.onrender.com/ws
+
+services:
+  - type: web
+    name: sqlsysncing-relay
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm run start -w relay
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: TENANT_SECRETS
+        value: demo:demo-secret-change-me

@@ -1,0 +1,18 @@
+# FREE Netlify tier: build the web app and host web/dist
+#
+# Before first deploy, set Site → Environment variables:
+#   VITE_RELAY_WS_URL = wss://YOUR-RELAY.onrender.com/ws
+# (Must be set before build so Vite bakes it in.)
+
+[build]
+  command = "npm install && npm run build -w web"
+  publish = "web/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA (Vite)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

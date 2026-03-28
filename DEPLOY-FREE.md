@@ -1,5 +1,24 @@
 # Free deployment (no paid plan required)
 
+**Already done on your machine:** the project is a **git** repo on branch **`main`** with an **initial commit**, and **`npm run build -w web`** succeeds.  
+**You still need to:** create a GitHub repo, push, then connect **Render** and **Netlify** (or Firebase) in the browser — those steps require **your** login.
+
+### Push this folder to GitHub
+
+1. Create a **new empty** repository on [github.com](https://github.com/new) (no README/license — avoid merge issues).
+2. In Terminal, from this project folder:
+
+```bash
+cd /path/to/sqlsysncing
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git branch -M main
+git push -u origin main
+```
+
+Use **GitHub Desktop** instead if you prefer: *Repository → Repository settings → Remote → add `origin`* → *Publish*.
+
+---
+
 These providers have **free tiers** that are enough to try this project. Limits apply (cold starts, build minutes, etc.) — always read each provider’s current pricing page.
 
 | Piece | Free option | Notes |
